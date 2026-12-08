@@ -105,7 +105,7 @@ public class Page
     public static function read(const string& $docs, const string& $rel) : result<Page, Failure>
     {
         string $path = Path::join($docs, $rel);
-        string $text = guard io::readfile($path) else {
+        string $text = guard std::fs::readfile($path) else {
             return .error(.io($path));
         };
         FrontSplit $split = Frontmatter::split($text);

@@ -7,7 +7,7 @@ namespace ecodoc::sys;
  * Zip $z = Zip();
  * $z->add('skill/SKILL.md', "---\nname: skill\n---\n");
  * $z->add('skill/references/api.md', '# API');
- * guard io::writefile('skill.zip', $z->bytes()) else { die('no'); };
+ * guard std::fs::writefile('skill.zip', $z->bytes()) else { die('no'); };
  * echo Zip::crc32('123456789');  // 3421780262
  * ```
  *

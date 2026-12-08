@@ -5,6 +5,12 @@ on:
     workflows: [CI]
     types: [completed]
     branches: [master, main]
+  # publishes a tag that exists already to pack, like v0.1.2
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag to publish to pack
+        required: true
 
 permissions:
   contents: write
@@ -13,7 +19,7 @@ permissions:
 
 jobs:
   release:
-    if: github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success'
     uses: echolang/setup-echo/.github/workflows/release.yml@v1
     with:
       changelog: false
@@ -78,3 +84,21 @@ jobs:
           major="${TAG%%.*}"
           git tag -f "${major}" "${TAG}"
           git push -f origin "refs/tags/${major}"
+
+  # the release's tag is pushed with github.token, which starts no other workflow, so pack hears
+  # about it from here. It waits for the binaries, so a listed version always has them
+  pack:
+    needs: [release, binaries]
+    if: ${{ !cancelled() && ((needs.release.outputs.release-created == 'true' && needs.binaries.result == 'success') || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - uses: echolang/pack/publish-action@master
+        with:
+          token: ${{ secrets.PACK_TOKEN }}
+          tag: ${{ needs.release.outputs.tag-name || inputs.tag }}

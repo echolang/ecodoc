@@ -123,7 +123,7 @@ public struct Sys
             if ($part->empty() || $part == '.' || Sys::isDir($at)) {
                 continue;
             }
-            io::mkdir($at);
+            std::fs::mkdir($at);
         }
     }
 
@@ -134,7 +134,7 @@ public struct Sys
     public static function put(const string& $path, const string& $text) : bool
     {
         if (Sys::isFile($path)) {
-            string $old = guard io::readfile($path) else {
+            string $old = guard std::fs::readfile($path) else {
                 return false;
             };
             if ($old == $text) {
@@ -143,7 +143,7 @@ public struct Sys
         } else {
             Sys::mkdirs(Path::dir($path));
         }
-        guard io::writefile($path, $text) else {
+        guard std::fs::writefile($path, $text) else {
             return false;
         };
         return true;
@@ -154,7 +154,7 @@ public struct Sys
      */
     public static function copy(const string& $from, const string& $to) : bool
     {
-        string $bytes = guard io::readfile($from) else {
+        string $bytes = guard std::fs::readfile($from) else {
             return false;
         };
         return Sys::put($to, $bytes);
@@ -171,25 +171,25 @@ public struct Sys
         }
         if (Sys::isDir($path) == false) {
             if (Sys::isFile($path)) {
-                io::remove($path);
+                std::fs::remove($path);
             }
             return;
         }
-        io::dir $entries = guard io::opendir($path) else {
+        std::fs::dir $entries = guard std::fs::opendir($path) else {
             return;
         };
         array<string> $dirs = array<string>();
         foreach ($entries as $e) {
             if ($e->is_directory()) {
-                $dirs->push($e->path());
+                $dirs->push($e->path()->string());
             } else {
-                io::remove($e->path());
+                std::fs::remove($e->path()->string());
             }
         }
         foreach ($dirs as $d) {
             Sys::purge($d);
         }
-        io::rmdir($path);
+        std::fs::rmdir($path);
     }
 }
 
@@ -265,7 +265,7 @@ public struct Walk
         if ($rel->empty() == false) {
             $dir = Path::join($root, $rel);
         }
-        io::dir $entries = guard io::opendir($dir) else {
+        std::fs::dir $entries = guard std::fs::opendir($dir) else {
             return;
         };
         foreach ($entries as $e) {

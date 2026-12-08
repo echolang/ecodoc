@@ -431,7 +431,7 @@ public struct ApiPages
         string $file = Field::text($tools, 'example');
         if ($file->empty() == false) {
             string $path = Path::join($ref->root, $file);
-            string $text = io::readfile($path)->or('');
+            string $text = std::fs::readfile($path)->or('');
             if ($text->empty() == false) {
                 return $text;
             }

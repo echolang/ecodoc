@@ -291,7 +291,7 @@ test skill_front_matter_is_yaml
     guard Skill::write($dist, $s, Links(), $c, Reference(), $warnings) else {
         die('the skill was not written');
     };
-    string $md = io::readfile('ecobuild/test-skill-yaml/skill/lib/SKILL.md')->or('');
+    string $md = std::fs::readfile('ecobuild/test-skill-yaml/skill/lib/SKILL.md')->or('');
     echo $md;
     string $front = "---\nname: lib\ndescription: \"lib: Say \\\"hi\\\": now. Two: lines \\\\ here. Use when working with lib or asked how it works.\"\n---\n";
     assert($md->starts($front));
@@ -331,7 +331,7 @@ test skill_lists_namespaces_by_their_names
     guard Skill::write($dist, $s, $links, $c, $ref, $warnings) else {
         die('the skill was not written');
     };
-    string $md = io::readfile('ecobuild/test-skill-names/skill/lib/SKILL.md')->or('');
+    string $md = std::fs::readfile('ecobuild/test-skill-names/skill/lib/SKILL.md')->or('');
     echo $md;
     // a namespace's own page is not one of the names it holds
     assert($md->contains("- `references/api/global.md`: E\n"));

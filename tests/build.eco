@@ -24,20 +24,20 @@ test fixture_site_for_agents
     assert(Sys::isFile('ecobuild/test-site/skill/fixture/SKILL.md'));
     assert(Sys::isFile('ecobuild/test-site/skill/fixture.zip'));
 
-    string $llms = io::readfile('ecobuild/test-site/llms.txt')->or('');
+    string $llms = std::fs::readfile('ecobuild/test-site/llms.txt')->or('');
     assert($llms->contains('## Introduction'));
     assert($llms->find('## Introduction') < $llms->find('## Reference'));
     assert($llms->contains('(https://fixture.dev/docs/guide/markdown.md)'));
 
-    string $html = io::readfile('ecobuild/test-site/guide/markdown/index.html')->or('');
+    string $html = std::fs::readfile('ecobuild/test-site/guide/markdown/index.html')->or('');
     assert($html->contains('<link rel="alternate" type="text/markdown" href="https://fixture.dev/docs/guide/markdown.md">'));
     assert($html->contains('<link rel="canonical" href="https://fixture.dev/docs/guide/markdown/">'));
 
-    string $md = io::readfile('ecobuild/test-site/guide/markdown.md')->or('');
+    string $md = std::fs::readfile('ecobuild/test-site/guide/markdown.md')->or('');
     assert($md->contains(':::') == false);
     assert($md->contains('> [!WARNING]'));
 
-    string $skill = io::readfile('ecobuild/test-site/skill/fixture/SKILL.md')->or('');
+    string $skill = std::fs::readfile('ecobuild/test-site/skill/fixture/SKILL.md')->or('');
     assert($skill->starts("---\nname: fixture\ndescription: \""));
     assert($skill->contains('## Quick start'));
 }

@@ -67,7 +67,7 @@ public struct Theme
         array<string> $skip = array<string>();
         foreach (Walk::files($dir, '', $skip) as $rel) {
             string $path = Path::join($dir, $rel);
-            string $bytes = guard io::readfile($path) else {
+            string $bytes = guard std::fs::readfile($path) else {
                 return .error(.io($path));
             };
             string $name = $rel->clone();

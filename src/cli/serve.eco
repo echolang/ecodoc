@@ -111,7 +111,7 @@ public struct Serve
             return Serve::missing($root, $live);
         }
         if ($path->ends('.html')) {
-            string $html = guard io::readfile($path) else {
+            string $html = guard std::fs::readfile($path) else {
                 return http::Response::notFound();
             };
             if ($live) {
@@ -201,7 +201,7 @@ public struct Serve
      */
     public static function missing(const string& $root, bool $live) : http::Response
     {
-        string $html = guard io::readfile(Path::join($root, '404.html')) else {
+        string $html = guard std::fs::readfile(Path::join($root, '404.html')) else {
             return http::Response::notFound();
         };
         if ($live) {

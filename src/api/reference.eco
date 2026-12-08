@@ -125,9 +125,9 @@ public class Reference
         string $cached = Path::join($cache, 'decls.json');
         string $stampFile = Path::join($cache, 'decls.stamp');
         if (Sys::isFile($cached) && Sys::isFile($stampFile)) {
-            string $old = io::readfile($stampFile)->or('');
+            string $old = std::fs::readfile($stampFile)->or('');
             if ($old == $stamp) {
-                string $text = io::readfile($cached)->or('');
+                string $text = std::fs::readfile($cached)->or('');
                 json::Value $hit = guard json::parse($text) else {
                     return Reference::fresh($echoc, $cache, $manifest, $all, $stamp);
                 };

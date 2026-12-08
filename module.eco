@@ -8,9 +8,9 @@
 #[sources: "src/**/*.eco"]
 #[cc: sources "c/*.c"]
 
-#[requires: "echolang/libjson" { version: "^0.1", source: git "https://github.com/echolang/libjson" }]
-#[requires: "echolang/libhttp" { version: "^0.2.6", source: git "https://github.com/echolang/libhttp" }]
-#[requires: "echolang/libcommand" { version: "^0.1", source: git "https://github.com/echolang/libcommand" }]
+#[requires: "echolang/libjson" { version: "^0.3" }]
+#[requires: "echolang/libhttp" { version: "^0.2.11" }]
+#[requires: "echolang/libcommand" { version: "^0.1.6" }]
 
 #[target: exe { name: "ecodoc", entry: "main.eco" }] {
     #[sources: "main.eco"]
